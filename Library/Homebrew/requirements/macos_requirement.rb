@@ -18,9 +18,10 @@ class MacOSRequirement < Requirement
   sig { returns(T.nilable(T.any(MacOSVersion, T::Array[MacOSVersion]))) }
   attr_reader :version
 
-  # Keep these around as empty arrays so we can keep the deprecation/disabling code the same.
+  # Keep both arrays so we can keep the deprecation/disabling code the same.
   # Treat these like odeprecated/odisabled in terms of deprecation/disabling.
   DISABLED_MACOS_VERSIONS = [
+    :catalina,
     :mojave,
     :high_sierra,
     :sierra,
